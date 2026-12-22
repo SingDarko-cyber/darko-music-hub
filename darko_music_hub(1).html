@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>Darko Music Hub</title>
+<style>
+:root{--bg:#10131c;--panel:#191f2c;--panel2:#20293a;--ink:#f4f5f8;--muted:#aab3c2;--gold:#e5bd70;--line:#30394a;--green:#8fd3ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:25px 18px 20px;background:linear-gradient(135deg,#202b40,#111620);border-bottom:1px solid var(--line)}
+.kicker{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}h1{margin:7px 0 3px;font-size:30px;letter-spacing:3px}header p{margin:0;color:var(--muted);font-size:14px}
+nav{display:flex;overflow:auto;gap:8px;padding:12px;background:#121722;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 13px;border-radius:10px}
+nav button.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+main{max-width:850px;margin:auto;padding:18px}.view{display:none}.view.active{display:block}
+h2{font-size:21px;margin:8px 0 14px}.muted{color:var(--muted)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}
+.metric{font-size:26px;font-weight:750;color:var(--gold);margin-top:6px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}
+input,select,textarea{width:100%;background:#101620;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:80px;resize:vertical}
+button.primary{background:var(--gold);color:#191919;border:0;border-radius:10px;padding:11px 15px;font-weight:750;margin-top:12px}
+button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:5px 5px 0 0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.tag{display:inline-block;background:#293448;color:var(--green);padding:3px 8px;border-radius:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}main{padding:14px}.metric{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">INDEPENDENT MUSIC PROJECT</div><h1>DARKO</h1><p>Music Hub · Pusat kendali bisnis musik</p></header>
+<nav>
+<button class="active" data-tab="home">Dashboard</button><button data-tab="songs">Katalog Lagu</button><button data-tab="release">Rencana Rilis</button><button data-tab="promo">Promosi</button><button data-tab="assets">Aset</button><button data-tab="backup">Cadangan</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<h2>Dashboard</h2><p class="muted">Ruang kerja musik Darko. Catat progres, jaga karya, dan bangun pendengar satu per satu.</p>
+<div class="grid">
+<div class="card"><div class="muted small">Lagu dalam katalog</div><div class="metric" id="songCount">1</div></div>
+<div class="card"><div class="muted small">Proyek rilis</div><div class="metric" id="releaseCount">1</div></div>
+<div class="card"><div class="muted small">Aktivitas promosi</div><div class="metric" id="promoCount">0</div></div>
+<div class="card"><div class="muted small">Aset tercatat</div><div class="metric" id="assetCount">0</div></div>
+</div>
+<div class="card"><span class="tag">PROYEK PERTAMA</span><h2 style="margin-bottom:4px">Berlabuh</h2><p class="muted small">Single original Darko · Target pendengar Indonesia</p><p>Fokus awal: evaluasi kesiapan karya, siapkan materi rilis, lalu bangun promosi di YouTube, Facebook, dan TikTok.</p></div>
+<div class="card"><b>Prinsip kerja</b><p class="muted small">Mulai gratis. Simpan salinan data secara berkala. Jangan unggah master audio atau informasi pribadi ke repository publik.</p></div>
+</section>
+<section id="songs" class="view">
+<h2>Katalog Lagu</h2><div class="card"><div id="songList"></div>
+<label>Judul lagu</label><input id="songTitle" placeholder="Contoh: Lagu berikutnya">
+<label>Status</label><select id="songStatus"><option>Penulisan</option><option>Demo</option><option>Produksi</option><option>Siap rilis</option><option>Sudah rilis</option></select>
+<label>Catatan</label><textarea id="songNote" placeholder="Catatan proyek..."></textarea><button class="primary" onclick="addSong()">Tambah lagu</button></div>
+</section>
+<section id="release" class="view">
+<h2>Rencana Rilis</h2><div class="card"><div id="releaseList"></div>
+<label>Nama proyek</label><input id="relTitle" value="Berlabuh">
+<label>Tahap</label><select id="relStatus"><option>Evaluasi karya</option><option>Persiapan artwork</option><option>Video teaser</option><option>Distribusi</option><option>Promosi</option><option>Selesai</option></select>
+<label>Tanggal target (opsional)</label><input id="relDate" type="date"><button class="primary" onclick="addRelease()">Simpan progres rilis</button></div>
+</section>
+<section id="promo" class="view">
+<h2>Pelacak Promosi</h2><div class="card"><div id="promoList"></div>
+<label>Platform</label><select id="platform"><option>YouTube</option><option>Facebook</option><option>TikTok</option></select>
+<label>Konten / aktivitas</label><input id="promoTitle" placeholder="Contoh: teaser chorus Berlabuh">
+<label>Tanggal</label><input id="promoDate" type="date">
+<label>Tautan (opsional)</label><input id="promoUrl" placeholder="https://..."><button class="primary" onclick="addPromo()">Catat promosi</button></div>
+</section>
+<section id="assets" class="view">
+<h2>Daftar Aset</h2><div class="card"><p class="muted small">Catat lokasi file di HP atau cloud. Jangan unggah file master privat ke repository publik.</p><div id="assetList"></div>
+<label>Nama aset</label><input id="assetName" placeholder="Contoh: Audio master Berlabuh">
+<label>Lokasi / catatan</label><input id="assetLocation" placeholder="Contoh: folder Musik di HP">
+<label>Jenis</label><select id="assetType"><option>Audio</option><option>Lirik</option><option>Artwork</option><option>Video</option><option>Lainnya</option></select><button class="primary" onclick="addAsset()">Catat aset</button></div>
+</section>
+<section id="backup" class="view">
+<h2>Cadangan Data</h2><div class="card"><p>Data yang kamu tambahkan disimpan di browser pada HP ini. Ekspor cadangan secara berkala agar data tidak hilang jika browser dibersihkan atau perangkat berganti.</p><button class="primary" onclick="exportData()">Unduh cadangan JSON</button><label>Pulihkan cadangan JSON</label><input type="file" id="importFile" accept=".json,application/json"><button class="secondary" onclick="importData()">Pulihkan data</button><p class="muted small" id="backupMsg"></p></div>
+</section>
+</main><footer>DARKO MUSIC HUB · Versi awal · Dibuat untuk tumbuh bertahap</footer>
+<script>
+const initial={songs:[{title:"Berlabuh",status:"Proyek single pertama",note:"Audio dan lirik tersedia. Target pendengar Indonesia."}],releases:[{title:"Berlabuh",status:"Evaluasi karya",date:""}],promos:[],assets:[]};
+let db;try{db=JSON.parse(localStorage.getItem("darkoHubData"))||initial}catch(e){db=initial}
+function save(){localStorage.setItem("darkoHubData",JSON.stringify(db));render()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function rows(id,arr,fn){document.getElementById(id).innerHTML=arr.length?arr.map((x,i)=>`<div class="item"><b>${esc(x.title||x.name||x.platform)}</b><div class="muted small">${esc(x.status||x.type||x.date||"")}${x.note?" · "+esc(x.note):""}${x.location?" · "+esc(x.location):""}</div><button class="secondary" onclick="${fn}(${i})">Hapus</button></div>`).join(""):'<p class="muted small">Belum ada catatan.</p>'}
+function del(k,i){if(confirm("Hapus catatan ini?")){db[k].splice(i,1);save()}}
+function render(){document.getElementById("songCount").textContent=db.songs.length;document.getElementById("releaseCount").textContent=db.releases.length;document.getElementById("promoCount").textContent=db.promos.length;document.getElementById("assetCount").textContent=db.assets.length;rows("songList",db.songs,"delSong");rows("releaseList",db.releases,"delRelease");rows("promoList",db.promos,"delPromo");rows("assetList",db.assets,"delAsset")}
+function delSong(i){del("songs",i)}function delRelease(i){del("releases",i)}function delPromo(i){del("promos",i)}function delAsset(i){del("assets",i)}
+function addSong(){let title=songTitle.value.trim();if(!title)return alert("Isi judul lagu dulu.");db.songs.push({title,status:songStatus.value,note:songNote.value});songTitle.value="";songNote.value="";save()}
+function addRelease(){db.releases.push({title:relTitle.value.trim()||"Proyek tanpa judul",status:relStatus.value,date:relDate.value});save()}
+function addPromo(){let title=promoTitle.value.trim();if(!title)return alert("Isi nama konten dulu.");db.promos.push({platform:platform.value,title,date:promoDate.value,url:promoUrl.value});promoTitle.value="";promoUrl.value="";save()}
+function addAsset(){let name=assetName.value.trim();if(!name)return alert("Isi nama aset dulu.");db.assets.push({name,location:assetLocation.value,type:assetType.value});assetName.value="";assetLocation.value="";save()}
+function exportData(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.href=u;a.download="darko-music-hub-backup.json";a.click();URL.revokeObjectURL(u)}
+function importData(){let f=importFile.files[0];if(!f)return alert("Pilih file cadangan dulu.");let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.songs||!d.releases||!d.promos||!d.assets)throw 0;db=d;save();backupMsg.textContent="Cadangan berhasil dipulihkan."}catch(e){backupMsg.textContent="File cadangan tidak valid."}};r.readAsText(f)}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===b.dataset.tab))}));
+render();
+</script></body></html>
